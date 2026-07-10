@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="LEE JAE SEOK - Cloud Security Engineer portfolio" />
+    <title>LEE JAE SEOK | Cloud Security Engineer</title>
+    <style>
+      :root {
+        --bg: #050816;
+        --panel: #0f172a;
+        --panel-2: #111827;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #2cb978;
+        --accent-2: #3b82f6;
+        --border: rgba(255,255,255,0.12);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, var(--bg) 0%, #0b1020 100%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+
+      .container {
+        width: min(1120px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.1rem 0;
+        background: rgba(5, 8, 22, 0.82);
+        backdrop-filter: blur(10px);
+      }
+      .logo {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.2rem;
+        color: var(--muted);
+      }
+      .nav-links a:hover { color: var(--text); }
+
+      .hero {
+        min-height: 88vh;
+        display: grid;
+        align-items: center;
+        padding: 4rem 0 5rem;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 2rem;
+        align-items: center;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.82rem;
+        margin-bottom: 0.8rem;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 4vw, 3.8rem);
+        line-height: 1.06;
+        margin: 0 0 1rem;
+      }
+      .highlight {
+        color: var(--accent);
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 1.08rem;
+        max-width: 650px;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        margin-top: 1.6rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.85rem 1.2rem;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-primary { background: var(--accent); color: #04120c; }
+      .btn-secondary { border: 1px solid var(--border); background: rgba(255,255,255,0.03); }
+
+      .card {
+        background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 1.4rem;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      }
+      .profile-box ul {
+        padding-left: 1.1rem;
+        color: var(--muted);
+      }
+      .profile-box strong { color: var(--text); }
+
+      section { padding: 5rem 0; }
+      h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); margin: 0 0 1rem; }
+      .section-title { color: var(--muted); margin-bottom: 1.5rem; }
+
+      .skills-grid, .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .skill-item, .project-item {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1.2rem;
+      }
+      .skill-item h3, .project-item h3 { margin-top: 0; margin-bottom: 0.5rem; }
+      .skill-item p, .project-item p, .cert-list { color: var(--muted); }
+
+      .cert-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: 1rem;
+      }
+      .cert-list span {
+        display: inline-block;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid rgba(44,185,120,0.28);
+        border-radius: 999px;
+        background: rgba(44,185,120,0.12);
+        color: #bff3d8;
+      }
+
+      .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .project-item .tag {
+        display: inline-block;
+        margin-top: 0.7rem;
+        color: var(--accent);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .contact-box {
+        background: linear-gradient(135deg, rgba(44,185,120,0.16), rgba(59,130,246,0.12));
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 2rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .contact-box a { color: var(--text); }
+
+      footer {
+        padding: 2rem 0 3rem;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 860px) {
+        .hero-grid, .skills-grid, .project-grid { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="container">
+      <a href="#top" class="logo">LEE JAE SEOK</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Cloud Security Engineer</div>
+          <h1>
+            Secure your <span class="highlight">cloud</span><br />
+            with confidence.
+          </h1>
+          <p>
+            클라우드 환경과 네트워크 보안에 강점을 가진 엔지니어로, 안정적이고 안전한 인프라 설계와 운영을 목표로 합니다.
+            정보보안과 시스템 운영 경험을 바탕으로 실무적인 솔루션을 구현합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Contact Me</a>
+            <a class="btn btn-secondary" href="#projects">View Projects</a>
+          </div>
+        </div>
+        <div class="card profile-box">
+          <h2>About Me</h2>
+          <p>
+            이름은 <strong>LEE JAE SEOK</strong>이며, 클라우드 보안과 시스템 운영을 중심으로 성장해온 개발자/엔지니어입니다.
+          </p>
+          <ul>
+            <li>Cloud Security / Network Security 관심 분야</li>
+            <li>Linux 기반 운영 및 보안 운영 경험</li>
+            <li>Azure 클라우드 환경 이해 및 인증 자격 보유</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <section id="skills">
+      <div class="container">
+        <p class="section-title">Core Strengths</p>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <h3>Cloud Security</h3>
+            <p>클라우드 인프라의 보안 구성, 접근 제어, 모니터링 중심의 보안 운영 역량을 갖추고 있습니다.</p>
+          </div>
+          <div class="skill-item">
+            <h3>Network Security</h3>
+            <p>네트워크 구조 및 보안 정책 설계, 트래픽 흐름 분석에 대한 이해를 바탕으로 안정적인 환경을 구성합니다.</p>
+          </div>
+          <div class="skill-item">
+            <h3>Linux & Systems</h3>
+            <p>리눅스 기반 환경에서의 시스템 운영, 서비스 관리, 문제 대응 능력을 보유하고 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="skill-item" style="margin-top: 1rem;">
+          <h3>Licenses & Certifications</h3>
+          <div class="cert-list">
+            <span>정보처리기사</span>
+            <span>네트워크관리사 2급</span>
+            <span>리눅스마스터 2급</span>
+            <span>AZ-900</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <p class="section-title">Selected Work</p>
+        <div class="project-grid">
+          <div class="project-item">
+            <h3>Cloud Security Lab</h3>
+            <p>가상 환경에서 보안 정책과 접근 제어를 실습하며 실무적 이해를 넓혀가는 프로젝트입니다.</p>
+            <div class="tag">Security / Azure</div>
+          </div>
+          <div class="project-item">
+            <h3>Network Monitoring Setup</h3>
+            <p>네트워크 구성과 로그 분석을 바탕으로 모니터링 흐름을 설계하는 실습형 프로젝트입니다.</p>
+            <div class="tag">Network / Linux</div>
+          </div>
+          <div class="project-item">
+            <h3>Automation Practice</h3>
+            <p>반복 작업을 자동화하고 운영 효율을 높이기 위한 스크립트와 도구 활용 경험을 정리한 포트폴리오입니다.</p>
+            <div class="tag">Automation / SysAdmin</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <p class="section-title" style="margin-bottom: 0.5rem;">Get in Touch</p>
+            <h2>Let's build a secure future together.</h2>
+            <p style="margin: 0; color: var(--muted);">문의나 협업 제안은 아래 메일로 연락해 주세요.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:your@email.com">Send Email</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>© 2026 LEE JAE SEOK · Cloud Security Engineer</p>
+      </div>
+    </footer>
+  </body>
+</html>
